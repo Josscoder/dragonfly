@@ -47,7 +47,7 @@ func handlePlayerAction(action int32, face int32, pos protocol.BlockPos, entityR
 	case protocol.PlayerActionStartItemUseOn:
 		// TODO: Properly utilize these actions.
 	case protocol.PlayerActionStopItemUseOn:
-		c.ReleaseItem()
+		//c.ReleaseItem()
 	case protocol.PlayerActionStartBuildingBlock:
 		// Don't do anything for this action.
 	case protocol.PlayerActionCreativePlayerDestroyBlock:
@@ -59,5 +59,8 @@ func handlePlayerAction(action int32, face int32, pos protocol.BlockPos, entityR
 	default:
 		return fmt.Errorf("unhandled ActionType %v", action)
 	}
+
+	c.ReleaseItem()
+
 	return nil
 }

@@ -2,6 +2,7 @@ package session
 
 import (
 	"fmt"
+
 	"github.com/df-mc/dragonfly/server/block/cube"
 	"github.com/df-mc/dragonfly/server/event"
 	"github.com/df-mc/dragonfly/server/item"
@@ -132,6 +133,9 @@ func (h *InventoryTransactionHandler) handleNormalTransaction(pk *packet.Invento
 
 	n := c.Drop(res)
 	_ = s.inv.SetItem(slot, actual.Grow(-n))
+
+	c.ReleaseItem()
+
 	return nil
 }
 
